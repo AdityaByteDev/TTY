@@ -1,0 +1,355 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Paper Ground","default":"#CFCBC2"},
+    {"id":"color-night","type":"color","label":"Night Ground","default":"#141413"},
+    {"id":"color-ink","type":"color","label":"Primary Ink","default":"#141413"},
+    {"id":"color-chalk","type":"color","label":"Night Ink","default":"#EAE6DC"},
+    {"id":"color-accent","type":"color","label":"Crimson Accent","default":"#B8251E"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Archivo Black"},
+    {"id":"font-body","type":"string","label":"Body Font","default":"Oswald"},
+    {"id":"font-mono","type":"string","label":"Clock Font","default":"Space Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #cfcbc2;
+        --color-night: #141413;
+        --color-ink: #141413;
+        --color-chalk: #eae6dc;
+        --color-accent: #b8251e;
+        --font-display: "Archivo Black", sans-serif;
+        --font-body: "Oswald", sans-serif;
+        --font-mono: "Space Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* Deterministic finite film grain overlay from grain-overlay registry pattern */
+      @keyframes hf-grain-noise {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        20% {
+          transform: translate(-4%, 4%);
+        }
+        40% {
+          transform: translate(5%, -6%);
+        }
+        60% {
+          transform: translate(-6%, -3%);
+        }
+        80% {
+          transform: translate(4%, 5%);
+        }
+      }
+      #grain-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 90;
+        overflow: hidden;
+      }
+      #grain-overlay .grain-texture {
+        position: absolute;
+        top: -30%;
+        left: -30%;
+        width: 160%;
+        height: 160%;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        opacity: 0.08;
+        animation: hf-grain-noise 0.5s steps(1) 136 both;
+      }
+      #vignette-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 89;
+        background: radial-gradient(
+          ellipse 66% 54% at 44% 42%,
+          rgba(20, 20, 19, 0) 48%,
+          rgba(20, 20, 19, 0.24) 100%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="67.5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="hook"
+        class="scene-host"
+        data-composition-id="hook"
+        data-composition-src="compositions/01-hook.html"
+        data-start="0"
+        data-duration="8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="rule1"
+        class="scene-host"
+        data-composition-id="rule1"
+        data-composition-src="compositions/02-rule1.html"
+        data-start="8"
+        data-duration="15"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="rule2"
+        class="scene-host"
+        data-composition-id="rule2"
+        data-composition-src="compositions/03-rule2.html"
+        data-start="23"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="rule3"
+        class="scene-host"
+        data-composition-id="rule3"
+        data-composition-src="compositions/04-rule3.html"
+        data-start="32"
+        data-duration="8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="rule4"
+        class="scene-host"
+        data-composition-id="rule4"
+        data-composition-src="compositions/05-rule4.html"
+        data-start="40"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="rule5"
+        class="scene-host"
+        data-composition-id="rule5"
+        data-composition-src="compositions/06-rule5.html"
+        data-start="51"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="endcard"
+        class="scene-host"
+        data-composition-id="endcard"
+        data-composition-src="compositions/07-endcard.html"
+        data-start="60"
+        data-duration="7.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Audio Submix Buses -->
+      <hf-audio-group
+        id="voiceover"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;v_hp&quot;,&quot;label&quot;:&quot;Clean rumble&quot;,&quot;params&quot;:{&quot;frequency&quot;:80}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;v_eq&quot;,&quot;label&quot;:&quot;Presence&quot;,&quot;params&quot;:{&quot;frequency&quot;:3000,&quot;gain&quot;:2.5,&quot;q&quot;:1}},{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;v_lim&quot;,&quot;params&quot;:{&quot;limit&quot;:-1}}]}"
+      ></hf-audio-group>
+      <hf-audio-group
+        id="music"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;m_lim&quot;,&quot;params&quot;:{&quot;limit&quot;:-1.5}}]}"
+      ></hf-audio-group>
+      <hf-audio-group
+        id="sfx"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;s_lim&quot;,&quot;params&quot;:{&quot;limit&quot;:-1}}]}"
+      ></hf-audio-group>
+
+      <!-- Track 1: Suspense Heartbeat BGM (ducked under voiceover, dead silence 46.2-51s, returns at 51s twist) -->
+      <audio
+        id="bgm-bed-1"
+        class="clip"
+        src="assets/audio/bgm-heartbeat.wav"
+        data-start="0"
+        data-duration="46.2"
+        data-track-index="1"
+        data-audio-group="music"
+        data-fade-in="0.3"
+        data-fade-out="0.12"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.16},{&quot;t&quot;:11.8,&quot;v&quot;:0.16},{&quot;t&quot;:12.2,&quot;v&quot;:0.32},{&quot;t&quot;:12.9,&quot;v&quot;:0.16},{&quot;t&quot;:46.2,&quot;v&quot;:0.16}]}]}"
+      ></audio>
+      <audio
+        id="bgm-bed-2"
+        class="clip"
+        src="assets/audio/bgm-heartbeat.wav"
+        data-start="51"
+        data-duration="16.5"
+        data-media-start="32"
+        data-track-index="1"
+        data-audio-group="music"
+        data-fade-in="0.2"
+        data-fade-out="1.6"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.38},{&quot;t&quot;:0.45,&quot;v&quot;:0.20},{&quot;t&quot;:14.7,&quot;v&quot;:0.20},{&quot;t&quot;:15.0,&quot;v&quot;:0.46},{&quot;t&quot;:16.5,&quot;v&quot;:0.46}]}]}"
+      ></audio>
+
+      <!-- Track 2: Synced Sound Effects (1 frame after visual action) -->
+      <audio
+        id="sfx-gate-rattle"
+        class="clip"
+        src="assets/audio/sfx-metal-impact.mp3"
+        data-start="3.83"
+        data-duration="2.4"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.65"
+      ></audio>
+      <audio
+        id="sfx-clock-rule1"
+        class="clip"
+        src="assets/audio/sfx-clock-tick.mp3"
+        data-start="8.3"
+        data-duration="7"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.26"
+        data-fade-in="0.2"
+        data-fade-out="0.4"
+      ></audio>
+      <audio
+        id="sfx-shutter-slam"
+        class="clip"
+        src="assets/audio/sfx-door-thud.mp3"
+        data-start="27.63"
+        data-duration="0.8"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.92"
+      ></audio>
+      <audio
+        id="sfx-switch-off"
+        class="clip"
+        src="assets/audio/sfx-switch-click.mp3"
+        data-start="34.43"
+        data-duration="0.2"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.95"
+      ></audio>
+      <audio
+        id="sfx-bolt-lock"
+        class="clip"
+        src="assets/audio/sfx-latch-clunk.mp3"
+        data-start="41.98"
+        data-duration="0.8"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.9"
+      ></audio>
+      <audio
+        id="sfx-clock-flatline"
+        class="clip"
+        src="assets/audio/sfx-clock-tick.mp3"
+        data-start="43.2"
+        data-duration="3"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.3"
+        data-fade-out="0.05"
+      ></audio>
+      <audio
+        id="sfx-twist-hit"
+        class="clip"
+        src="assets/audio/sfx-metal-impact.mp3"
+        data-start="51.03"
+        data-duration="2.6"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.68"
+      ></audio>
+      <audio
+        id="sfx-door-latch"
+        class="clip"
+        src="assets/audio/sfx-latch-clunk.mp3"
+        data-start="56.23"
+        data-duration="0.8"
+        data-track-index="2"
+        data-audio-group="sfx"
+        data-volume="0.65"
+      ></audio>
+
+      <!-- Track 3: User's Human Voiceover (user-narration.mp3, 65.70s) -->
+      <audio
+        id="vo-user-narration"
+        class="clip"
+        src="assets/voice/user-narration.mp3"
+        data-start="0"
+        data-duration="65.7"
+        data-track-index="3"
+        data-audio-group="voiceover"
+        data-volume="1"
+      ></audio>
+
+      <div id="vignette-overlay" data-layout-ignore></div>
+      <div id="grain-overlay" data-layout-ignore>
+        <div class="grain-texture"></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
